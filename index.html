@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лендинг МЕТКА</title>
+<meta name="claude:search" content="Лендинг предзаказа МЕТКИ, тонкой наклейки-трекера для вещей, которая работает с приложением «Локатор» на iPhone и несёт QR-код для того, кто нашёл вещь. Коралловый первый экран с нарисованной наклейкой на крышке ноутбука, шаги, ответы на вопросы и форма предзаказа через WhatsApp. Похоже на продуктовую страницу гаджета или лендинг стартапа.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#141010);--ink:light-dark(#1b0e09,#f6eee9);--mute:light-dark(#5e534d,#b8aca5);
+--soft:light-dark(#fff0ea,#221816);--line:light-dark(#efe2db,#342723);
+--hero:light-dark(#ff5a36,#a9361b);--hink:light-dark(#1b0e09,#fff4ef);
+--dk:light-dark(#1b0e09,#0c0807);--btn:light-dark(#1b0e09,#fff4ef);--btnink:light-dark(#fff,#1b0e09);--acc:#ff5a36}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(30px,3.6vw,42px);font-weight:800}
+h3{font-size:19px;line-height:1.2;font-weight:600}
+p{margin:0}a{color:inherit}ul,ol{list-style:none;margin:0;padding:0}
+svg{display:block}
+.band{padding-block:clamp(44px,6vw,92px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:36em}
+.sub{color:var(--mute);margin-top:12px;max-width:40em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--btn);color:var(--btnink);font:700 17px/1 Manrope,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,input:focus-visible+label{outline:3px solid var(--btn);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:5;background:var(--hero);color:var(--hink)}
+header .wrap{display:flex;align-items:center;gap:24px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;text-decoration:none}
+nav{display:flex;gap:22px;margin-left:auto;align-items:center}
+nav a{text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:700px){nav a:not(.btn){display:none}}
+
+.hero{background:var(--hero);color:var(--hink);padding-top:clamp(24px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{margin-top:20px}
+.hero .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.hero small{font-size:14px;opacity:.85;max-width:17em;line-height:1.4}
+.hero svg{width:100%;height:auto;max-height:62vh;color:var(--hink)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:46vh;margin-inline:auto}}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.steps li{border-top:3px solid var(--acc);padding-top:22px;position:relative}
+.steps li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--acc)}
+.steps h3{font-size:clamp(20px,2vw,24px);margin-bottom:10px}
+.steps p{color:var(--mute)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+.places{background:var(--soft)}
+.places ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px 28px;margin-top:34px}
+.places li{font:600 clamp(19px,2vw,24px)/1.2 Unbounded,Manrope,sans-serif;padding:16px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center}
+.places li::before{content:"";flex:none;width:12px;height:12px;border-radius:4px;background:var(--acc)}
+
+.finder .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.finder .lead{margin-top:18px}
+.phone{width:min(290px,100%);margin-inline:auto;border:11px solid #1b0e09;border-radius:42px;background:#fff;color:#1b0e09;padding:30px 20px 26px;box-shadow:0 30px 60px -30px rgba(27,14,9,.55)}
+.phone .pl{display:flex;align-items:center;gap:8px;font:800 15px Unbounded,sans-serif}
+.phone .ph{font:800 23px/1.1 Unbounded,sans-serif;margin:26px 0 12px}
+.phone p{font-size:15px}
+.phone span{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;margin-top:12px;font-weight:700;font-size:15px}
+.phone .wa{background:#ff5a36;color:#1b0e09;margin-top:22px}
+.phone .tg{background:#f1e9e5}
+.phone .thx{color:#6b5f59;font-size:13px;text-align:center;margin-top:16px}
+.cap{color:var(--mute);font-size:14px;text-align:center;margin-top:14px}
+@media(max-width:760px){.finder .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.why{background:var(--dk);color:#fff4ef}
+.why ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;margin-top:40px}
+.why b{display:block;font:800 clamp(22px,2.4vw,30px)/1.1 Unbounded,sans-serif;margin-bottom:12px}
+.why .price b{color:var(--acc);font-size:clamp(30px,3.4vw,44px)}
+.why p{color:#d9cbc4}
+@media(max-width:960px){.why ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.why ul{grid-template-columns:minmax(0,1fr)}}
+
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:20px 36px 20px 0;list-style:none;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:14px;font:600 26px Unbounded,sans-serif;color:var(--acc)}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 22px;color:var(--mute);max-width:40em}
+@media(max-width:760px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.order{background:var(--hero);color:var(--hink)}
+.order .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.order .lead{margin-top:18px}
+form{display:grid;gap:22px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+legend{font-weight:700;margin-bottom:10px;padding:0}
+fieldset input{position:absolute;opacity:0;pointer-events:none}
+fieldset label{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--btn);display:flex;align-items:center;font-weight:700;cursor:pointer}
+fieldset input:checked+label{background:var(--btn);color:var(--btnink)}
+.field label{display:block;font-weight:700;margin-bottom:10px}
+.field input{width:100%;min-height:52px;border-radius:14px;border:2px solid var(--btn);background:light-dark(#fff7f4,#7d2812);color:var(--hink);font:16px Manrope,system-ui,sans-serif;padding:0 16px}
+.hint{font-size:15px;margin-top:-8px}
+#note{font-weight:700;min-height:1.5em}
+.fine{font-size:14px;opacity:.85}
+
+footer{background:var(--dk);color:#d9cbc4;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+footer .logo{color:#fff4ef;font-size:17px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="МЕТКА, наверх">
+      <svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M3 21V3l12 12L27 3v18" fill="none" stroke="url(#lg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      МЕТКА
+    </a>
+    <nav>
+      <a href="#kak">Как работает</a>
+      <a href="#nashli">Если нашли</a>
+      <a href="#faq">Вопросы</a>
+      <a class="btn" href="#zakaz">Предзаказ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Твои вещи всегда на связи</h1>
+      <p class="lead">МЕТКА — тонкая наклейка-трекер. Приклей её на ноутбук, чемодан или пульт и смотри, где они, в «Локаторе» на iPhone.</p>
+      <div class="cta">
+        <a class="btn" href="#zakaz">Оформить предзаказ</a>
+        <small>Собираем предзаказы на первую партию. Предоплату не берём.</small>
+      </div>
+    </div>
+    <svg viewBox="0 0 560 500" role="img" aria-label="Наклейка МЕТКА с логотипом и QR-кодом на крышке ноутбука; сбоку подпись: толщина до 3 мм">
+      <defs>
+        <linearGradient id="lg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ff3b30"/><stop offset=".35" stop-color="#ffb300"/><stop offset=".65" stop-color="#34c759"/><stop offset="1" stop-color="#0a84ff"/></linearGradient>
+        <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#565a62"/><stop offset="1" stop-color="#25272b"/></linearGradient>
+        <linearGradient id="stk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ece6e2"/></linearGradient>
+        <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cbbfb9"/></linearGradient>
+      </defs>
+      <g transform="rotate(-9 280 230)">
+        <rect x="92" y="96" width="420" height="292" rx="24" fill="#000" opacity=".2"/>
+        <rect x="60" y="60" width="420" height="292" rx="24" fill="url(#lid)"/>
+        <rect x="61" y="61" width="418" height="290" rx="23" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
+        <rect x="80" y="338" width="380" height="12" rx="6" fill="#18191c"/>
+        <g transform="translate(286 120) rotate(5)">
+          <rect x="7" y="10" width="160" height="160" rx="28" fill="#000" opacity=".35"/>
+          <rect width="160" height="160" rx="28" fill="url(#stk)"/>
+          <path d="M22 56V24l18 18 18-18v32" fill="none" stroke="url(#lg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="72" y="49" font-family="Unbounded,Manrope,sans-serif" font-weight="800" font-size="17" fill="#1b0e09">МЕТКА</text>
+          <g id="qr" transform="translate(22 76)" fill="#1b0e09"></g>
+          <rect x="96" y="80" width="44" height="58" rx="10" fill="#ff5a36" opacity=".16"/>
+          <path d="M107 120a11 11 0 1 1 22 0" fill="none" stroke="#ff5a36" stroke-width="4" stroke-linecap="round"/>
+          <path d="M112 120a6 6 0 1 1 12 0" fill="none" stroke="#ff5a36" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="118" cy="121" r="3.5" fill="#ff5a36"/>
+        </g>
+      </g>
+      <g transform="translate(70 438)">
+        <rect x="6" y="12" width="230" height="10" rx="5" fill="#000" opacity=".18"/>
+        <rect width="230" height="12" rx="6" fill="url(#edge)"/>
+        <path d="M252 0v12M246 0h12M246 12h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="270" y="13" font-family="Manrope,sans-serif" font-weight="700" font-size="20" fill="currentColor">толщина до 3 мм</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="kak">
+  <div class="wrap">
+    <h2>Как это работает</h2>
+    <ol class="steps">
+      <li><h3>Приклей</h3><p>МЕТКА тоньше 3 мм. Её почти не видно, и она ни за что не цепляется.</p></li>
+      <li><h3>Добавь в «Локатор»</h3><p>Поднеси к iPhone, он сам предложит подключить. Ничего скачивать не нужно.</p></li>
+      <li><h3>Смотри на карте</h3><p>Если вещь осталась в кафе или такси, iPhone рядом с ней анонимно передадут, где она. Ты увидишь это в «Локаторе».</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="places band">
+  <div class="wrap">
+    <h2>Куда клеить</h2>
+    <p class="sub">Всё, что обидно потерять и долго искать.</p>
+    <ul id="places"></ul>
+  </div>
+</section>
+
+<section class="finder band" id="nashli">
+  <div class="wrap">
+    <div>
+      <h2>Если вещь нашёл кто-то другой</h2>
+      <p class="lead">На каждой МЕТКЕ есть QR-код. Тот, кто нашёл вещь, наводит на него камеру и видит, как с тобой связаться.</p>
+      <p class="sub">Что показывать, WhatsApp, Telegram или номер, выбираешь сам. QR-код открывается на любом телефоне.</p>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="pl"><svg width="22" height="18" viewBox="0 0 30 24" aria-hidden="true"><path d="M3 21V3l12 12L27 3v18" fill="none" stroke="url(#lg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>МЕТКА</div>
+        <p class="ph">Вы нашли чью-то вещь</p>
+        <p>Хозяин будет очень рад, если вы ему напишете.</p>
+        <span class="wa">Написать в WhatsApp</span>
+        <span class="tg">Написать в Telegram</span>
+        <p class="thx">Спасибо, что не прошли мимо</p>
+      </div>
+      <p class="cap">Так выглядит страница, которая открывается по QR-коду</p>
+    </div>
+  </div>
+</section>
+
+<section class="why band">
+  <div class="wrap">
+    <h2>Почему МЕТКА</h2>
+    <ul>
+      <li><b>Плоская</b><p>Это наклейка, а не брелок. Она не болтается и не потеряется отдельно от вещи.</p></li>
+      <li><b>Без подписки</b><p>Поиск идёт через сеть Apple, платить каждый месяц не нужно.</p></li>
+      <li class="price"><b>6 990 ₸</b><p>Предварительная цена за одну МЕТКУ на предзаказе.</p></li>
+      <li><b>Своя поддержка</b><p>Отвечаем в WhatsApp и меняем по гарантии здесь, в Казахстане.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="faq band" id="faq">
+  <div class="wrap">
+    <h2>Вопросы</h2>
+    <div>
+      <details><summary>Нужен ли метке интернет или зарядка?</summary><p>Интернет не нужен: МЕТКА передаёт сигнал по Bluetooth, а где она, сообщают iPhone рядом. Заряжать тоже не нужно, внутри батарейка. Сколько она работает, назовём перед отправкой первой партии.</p></details>
+      <details><summary>Где смотреть, где вещь?</summary><p>В приложении «Локатор», оно уже есть на каждом iPhone. Отдельное приложение не нужно.</p></details>
+      <details><summary>Можно ли с ней следить за человеком?</summary><p>Нет. Если чужая метка долго едет рядом с человеком, его телефон предупредит об этом. МЕТКА сделана для вещей.</p></details>
+      <details><summary>А на Android работает?</summary><p>Версию для Android мы готовим. Выбери Android в форме ниже, и мы напишем, как только она будет готова.</p></details>
+      <details><summary>Когда доставка?</summary><p>Когда приедет первая партия. Каждому, кто записался, напишем в WhatsApp и предложим оформить заказ. Доставляем по Казахстану.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="order band" id="zakaz">
+  <div class="wrap">
+    <div>
+      <h2>Предзаказ</h2>
+      <p class="lead">Оставь заявку, и мы напишем, когда первая партия приедет. Предоплату не берём.</p>
+    </div>
+    <form id="form">
+      <fieldset>
+        <legend>Какой у тебя телефон</legend>
+        <input type="radio" name="os" id="os-ios" value="iPhone" checked><label for="os-ios">iPhone</label>
+        <input type="radio" name="os" id="os-and" value="Android"><label for="os-and">Android</label>
+      </fieldset>
+      <p class="hint" id="andhint" hidden>Версия для Android ещё готовится. Запишем тебя в лист ожидания.</p>
+      <fieldset>
+        <legend>Сколько нужно</legend>
+        <input type="radio" name="qty" id="q1" value="1" checked><label for="q1">1</label>
+        <input type="radio" name="qty" id="q4" value="4"><label for="q4">4</label>
+        <input type="radio" name="qty" id="qm" value="больше 4"><label for="qm">Больше</label>
+      </fieldset>
+      <div class="field">
+        <label for="name">Как тебя зовут</label>
+        <input id="name" name="name" autocomplete="given-name" placeholder="Например, Айгерим">
+      </div>
+      <div>
+        <a class="btn" id="send" href="#zakaz">Записаться через WhatsApp</a>
+        <p id="note" role="status"></p>
+      </div>
+      <p class="fine">Цена и характеристики предварительные и могут измениться к первой партии.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span class="logo">МЕТКА</span>
+    <span>Наклейки-трекеры для вещей. Казахстан, 2026.</span>
+  </div>
+</footer>
+
+<script>
+{
+  // Номер WhatsApp для заявок, только цифры: 77001234567. Пока пусто, кнопка не отправляет.
+  const WA = "";
+
+  const $ = i => document.getElementById(i);
+  const places = ["Ноутбук", "Чемодан", "Рюкзак", "Обложка паспорта", "Пульт от телевизора", "Брелок с ключами", "Футляр для очков", "Кейс с инструментами"];
+  $("places").innerHTML = places.map(p => `<li>${p}</li>`).join("");
+
+  // Декоративный QR на наклейке: три угловых квадрата и случайные модули.
+  const n = 21, s = 3, corners = [[0, 0], [n - 7, 0], [0, n - 7]];
+  const inCorner = (x, y) => corners.some(([cx, cy]) => x >= cx - 1 && x < cx + 8 && y >= cy - 1 && y < cy + 8);
+  let seed = 7, qr = "";
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++)
+    if (!inCorner(x, y) && rnd() < 0.5) qr += `<rect x="${x * s}" y="${y * s}" width="${s}" height="${s}"/>`;
+  for (const [x, y] of corners)
+    qr += `<rect x="${x * s + 1.5}" y="${y * s + 1.5}" width="18" height="18" fill="none" stroke="#1b0e09" stroke-width="3"/><rect x="${x * s + 6}" y="${y * s + 6}" width="9" height="9"/>`;
+  $("qr").innerHTML = qr;
+
+  const form = $("form"), send = $("send"), note = $("note");
+  const picked = name => form.querySelector(`input[name=${name}]:checked`)?.value || "";
+  const update = () => {
+    const os = picked("os"), who = $("name").value.trim();
+    $("andhint").hidden = os !== "Android";
+    const text = "Здравствуйте! Хочу МЕТКУ на предзаказ." +
+      "\nТелефон: " + (os === "Android" ? "Android (лист ожидания)" : os) +
+      "\nСколько: " + picked("qty") + (who ? "\nИмя: " + who : "");
+    if (WA) {
+      send.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
+      send.target = "_blank";
+      send.rel = "noopener";
+    }
+  };
+  form.addEventListener("input", update);
+  form.addEventListener("change", update);
+  form.addEventListener("submit", e => e.preventDefault());
+  send.addEventListener("click", e => {
+    if (!WA) { e.preventDefault(); note.textContent = "Запись откроется совсем скоро. Загляни через пару дней."; }
+  });
+  update();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
